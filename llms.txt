@@ -22,9 +22,10 @@ Born 2005-11-05 in Nepal. Alumnus of Tribhuvan University. Currently Co-founder 
 ## Projects
 
 - [Send](https://send.amanchand.com.np): Peer-to-peer, end-to-end encrypted file sharing.
-- [NewsBit](https://newsbit.amanchand.com.np): Newsletter that emails new TU IOST news and notices.
 - [Kode](https://kode.amanchand.com.np): Online code editor/compiler for 15+ languages.
+- [NewsBit](https://newsbit.amanchand.com.np): Newsletter that emails new TU IOST news and notices.
 - [Pokédex](https://github.com/Aman-in-GitHub/Pokedex): An app to catch 'em all.
+- [Pixels](https://github.com/Aman-in-GitHub/Pixels): App that scans the internet for unauthorized use of your face, images, videos and deepfakes.
 - [Vibes](https://github.com/Aman-in-GitHub/Vibes): TikTok-like website for binge reading.
 - [MenstruaLog](https://github.com/Aman-in-GitHub/MenstruaLog-PeriodTrackingExtension): Browser extension for tracking period cycles and reminders.
 

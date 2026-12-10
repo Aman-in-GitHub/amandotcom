@@ -21,9 +21,10 @@ Born 2005-11-05 in Nepal. Alumnus of Tribhuvan University. Currently Co-founder 
 
 ## Projects
 
+- [Send](https://send.amanchand.com.np): Peer-to-peer, end-to-end encrypted file sharing.
 - [Pokédex](https://github.com/Aman-in-GitHub/Pokedex): An app to catch 'em all.
 - [Vibes](https://github.com/Aman-in-GitHub/Vibes): TikTok-like website for binge reading.
-- [Kode](https://github.com/Aman-in-GitHub/Kode-UniversalCodeCompiler): Online code editor/compiler for 15+ languages.
+- [Kode](https://kode.amanchand.com.np): Online code editor/compiler for 15+ languages.
 - [MenstruaLog](https://github.com/Aman-in-GitHub/MenstruaLog-PeriodTrackingExtension): Browser extension for tracking period cycles and reminders.
 
 ## Achievements

@@ -29,6 +29,7 @@
 
       :root {
         color-scheme: light;
+        -webkit-tap-highlight-color: transparent;
         scrollbar-color: var(--ink) var(--page);
 
         --page: #f6f4f9;
@@ -53,7 +54,7 @@
         background-color: var(--page);
 
         font:
-          500 1.1875rem/1.4 "Anek Latin",
+          500 1.25rem/1.4 "Anek Latin",
           "Trebuchet MS",
           sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -67,7 +68,7 @@
 
       h1 {
         margin: 0;
-        font-size: clamp(4.4rem, 11.5vw, 10rem);
+        font-size: clamp(4.5rem, 11.5vw, 10rem);
         font-weight: 750;
         line-height: 0.84;
         letter-spacing: -0.045em;
@@ -77,6 +78,10 @@
         color: inherit;
         text-decoration-thickness: 1.5px;
         text-underline-offset: 0.2em;
+      }
+
+      a:active {
+        color: var(--rose);
       }
 
       a:focus-visible {
@@ -111,12 +116,12 @@
 
       .threads p {
         margin: 1.4rem 0 0.4rem;
-        font-size: 1.3125rem;
       }
 
       .threads a {
         display: inline-block;
-        padding: 0.6rem;
+        padding: 0.6rem 0.35rem;
+        font-weight: 650;
       }
     </style>
   </head>

@@ -57,6 +57,7 @@
 
       :root {
         color-scheme: light;
+        -webkit-tap-highlight-color: transparent;
         scrollbar-color: var(--ink) var(--page);
 
         --page: #f6f4f9;
@@ -82,7 +83,7 @@
         background-color: var(--page);
 
         font:
-          500 1.1875rem/1.4 "Anek Latin",
+          500 1.25rem/1.4 "Anek Latin",
           "Trebuchet MS",
           sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -104,7 +105,7 @@
       }
 
       h1 {
-        font-size: clamp(4.4rem, 11.5vw, 10rem);
+        font-size: clamp(4.5rem, 11.5vw, 10rem);
         font-weight: 750;
         line-height: 0.84;
         letter-spacing: -0.045em;
@@ -121,6 +122,10 @@
         color: inherit;
         text-decoration-thickness: 1.5px;
         text-underline-offset: 0.2em;
+      }
+
+      a:active {
+        color: var(--rose);
       }
 
       a:focus-visible,
@@ -160,9 +165,8 @@
       }
 
       header p {
-        max-width: 19rem;
+        max-width: 18rem;
         margin: 1.5rem auto 0;
-        font-size: 1.3125rem;
         line-height: 1.3;
       }
 
@@ -216,7 +220,7 @@
         box-shadow:
           0 1px 1px rgb(28 21 35 / 0.3),
           0 5px 12px rgb(28 21 35 / 0.28);
-        font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+        font-size: clamp(1.5rem, 2.3vw, 2rem);
         font-weight: 650;
         line-height: 1.1;
         letter-spacing: -0.02em;
@@ -242,6 +246,10 @@
 
       summary:hover .label {
         transform: scale(1.045);
+      }
+
+      summary:active .label {
+        transform: scale(0.955);
       }
 
       details::details-content {
@@ -281,7 +289,7 @@
 
       .fold .role {
         margin-bottom: 0.3rem;
-        font-size: 1.375rem;
+        font-size: 1.5rem;
         font-weight: 650;
         line-height: 1.25;
       }
@@ -297,7 +305,8 @@
         transition: background 0.15s;
       }
 
-      .fold a:hover {
+      .fold a:hover,
+      .fold a:active {
         background: var(--rose);
       }
 
@@ -310,7 +319,7 @@
         display: inline-block;
         margin: 0.4rem 0 0.2rem;
         padding: 0.5rem 0;
-        font-size: clamp(1.25rem, 3vw, 2.125rem);
+        font-size: clamp(1.25rem, 3vw, 2rem);
         font-weight: 650;
         letter-spacing: -0.02em;
       }

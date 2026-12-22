@@ -34,15 +34,17 @@
     <meta name="twitter:image" content="https://amanchand.com.np/og.png" />
     <meta name="twitter:image:alt" content="Aman Chand | Software Developer in Nepal" />
 
-    <meta name="theme-color" content="#3a0c1c" />
-    <link rel="icon" href="./favicon.ico" />
+    <meta name="theme-color" content="#f6f4f9" />
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="describedby" href="./llms.txt" />
 
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="./roboto-flex-latin-wght-normal.woff2"
+      href="./anek-latin-wght-normal.woff2"
       crossorigin
     />
 
@@ -54,65 +56,114 @@
       }
 
       :root {
-        color-scheme: dark;
-        scrollbar-color: var(--accent) var(--background);
+        color-scheme: light;
+        scrollbar-color: var(--ink) var(--page);
 
-        --background: #3a0c1c;
-        --foreground: #f5e7dc;
-        --accent: #e0899a;
+        --page: #f6f4f9;
+        --ink: #1c1523;
+        --label: #fffefb;
+        --rose: #d81e5b;
+        --half: 64px;
       }
 
       @font-face {
-        font-family: "Roboto Flex";
-        src: url("./roboto-flex-latin-wght-normal.woff2") format("woff2");
-        font-weight: 100 1000;
+        font-family: "Anek Latin";
+        src: url("./anek-latin-wght-normal.woff2") format("woff2");
+        font-weight: 400 800;
         font-style: normal;
-        font-display: optional;
+        font-display: swap;
       }
 
       body {
+        margin: 0;
+        overflow-x: clip;
+
+        color: var(--ink);
+        background-color: var(--page);
+
+        font:
+          500 1.1875rem/1.4 "Anek Latin",
+          "Trebuchet MS",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .cloth {
+        width: min(1240px, 100%);
         margin: 0 auto;
-        padding: 1.5rem;
-        max-width: 1200px;
-
-        color: var(--foreground);
-        background-color: var(--background);
-
-        font-family: "Roboto Flex", sans-serif;
-        font-weight: 400;
       }
 
       h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      h1 {
+        font-size: clamp(4.4rem, 11.5vw, 10rem);
+        font-weight: 750;
+        line-height: 0.84;
+        letter-spacing: -0.045em;
+      }
+
       h2 {
-        font-weight: 900;
-        text-transform: uppercase;
+        font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+        font-weight: 750;
+        line-height: 1;
+        letter-spacing: -0.03em;
       }
 
       a {
-        color: var(--accent);
-        font-weight: 500;
-        text-underline-offset: 2px;
-        transition: opacity 150ms linear;
+        color: inherit;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.2em;
       }
 
-      a:hover {
-        opacity: 0.75;
-      }
-
-      a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
+      a:focus-visible,
+      summary:focus-visible .label {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
       }
 
       ::selection {
-        color: var(--background);
-        background-color: var(--accent);
+        color: var(--label);
+        background-color: var(--rose);
       }
 
-      footer {
-        margin-top: 2rem;
-        font-size: 0.875rem;
-        opacity: 0.8;
+      .threads {
+        position: relative;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+
+      .threads > canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .threads > div {
+        position: relative;
+        max-width: 84vw;
+        padding: 1.25rem 1.5rem;
+      }
+
+      header {
+        height: min(68svh, 680px);
+        min-height: 430px;
+      }
+
+      header p {
+        max-width: 19rem;
+        margin: 1.5rem auto 0;
+        font-size: 1.3125rem;
+        line-height: 1.3;
       }
 
       #age {
@@ -120,7 +171,180 @@
       }
 
       #age.birthday {
-        color: var(--accent);
+        color: var(--rose);
+      }
+
+      .title {
+        min-height: 190px;
+      }
+
+      summary > canvas,
+      .band > canvas {
+        display: block;
+        width: 100%;
+        height: var(--half);
+      }
+
+      summary {
+        position: relative;
+        display: block;
+        scroll-margin-bottom: var(--half);
+        outline: none;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary h3 {
+        position: absolute;
+        z-index: 1;
+        inset: 0 0 auto;
+        display: grid;
+        place-items: center;
+        height: calc(var(--half) * 2);
+        font: inherit;
+      }
+
+      .label {
+        position: relative;
+        max-width: 92vw;
+        padding: 0.62rem 1.9rem 0.42rem;
+        background: var(--label);
+        box-shadow:
+          0 1px 1px rgb(28 21 35 / 0.3),
+          0 5px 12px rgb(28 21 35 / 0.28);
+        font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+        font-weight: 650;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+
+      .label::before,
+      .label::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        border-left: 2px dashed var(--rose);
+      }
+
+      .label::before {
+        left: 9px;
+      }
+
+      .label::after {
+        right: 9px;
+      }
+
+      summary:hover .label {
+        transform: scale(1.045);
+      }
+
+      details::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        overflow: hidden;
+        transition:
+          grid-template-rows 0.6s cubic-bezier(0.25, 1.2, 0.4, 1),
+          content-visibility 0.6s allow-discrete;
+      }
+
+      details[open]::details-content {
+        grid-template-rows: 1fr;
+      }
+
+      .fold {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .fold > div {
+        padding: 3.4rem 1.5rem 2.6rem;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+
+      [open] > .fold > div {
+        opacity: 1;
+        transition: opacity 0.3s 0.15s;
+      }
+
+      .fold p {
+        max-width: 25rem;
+        line-height: 1.35;
+        text-wrap: balance;
+      }
+
+      .fold .role {
+        margin-bottom: 0.3rem;
+        font-size: 1.375rem;
+        font-weight: 650;
+        line-height: 1.25;
+      }
+
+      .fold a {
+        display: inline-block;
+        margin-top: 0.9rem;
+        padding: 0.78rem 1.35rem 0.62rem;
+        color: var(--label);
+        background: var(--ink);
+        line-height: 1.2;
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+
+      .fold a:hover {
+        background: var(--rose);
+      }
+
+      footer {
+        min-height: 560px;
+        padding-bottom: 90px;
+      }
+
+      footer .mail {
+        display: inline-block;
+        margin: 0.4rem 0 0.2rem;
+        padding: 0.5rem 0;
+        font-size: clamp(1.25rem, 3vw, 2.125rem);
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      footer .mail + p {
+        font-weight: 650;
+      }
+
+      footer p a {
+        display: inline-block;
+        padding: 0.6rem 0.35rem;
+      }
+
+      @media (max-width: 700px) {
+        :root {
+          --half: 51px;
+        }
+
+        .title {
+          min-height: 160px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .label,
+        .fold a,
+        .fold > div,
+        [open] > .fold > div {
+          transition: none;
+        }
+
+        details::details-content {
+          transition: none;
+        }
       }
     </style>
 
@@ -194,327 +418,883 @@
     </script>
   </head>
   <body>
-    <header>
-      <h1>Aman Chand</h1>
+    <div class="cloth">
+      <header class="threads">
+        <canvas aria-hidden="true"></canvas>
+        <div>
+          <h1>Aman<br />Chand</h1>
+          <p><span id="age">21</span>, Full-Stack Software Developer in Nepal</p>
+        </div>
+      </header>
 
-      <p><span id="age">00.00000000</span>, Full-Stack Software Developer</p>
-    </header>
+      <main>
+        <section>
+          <div class="threads title">
+            <canvas aria-hidden="true"></canvas>
+            <div>
+              <h2>Experiences</h2>
+            </div>
+          </div>
 
-    <main>
-      <section>
-        <h2>Experiences</h2>
+          <ul>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Alchemy Studio</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Co-founder</p>
+                    <p>Software and design studio in Nepal. Websites, apps, design and video.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://alchemystudio.work"
+                      title="Visit Alchemy Studio website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Dopamine Confectionery</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Lead Software Developer</p>
+                    <p>Bean-to-bar chocolate, handmade in Butwal and delivered across Nepal.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://dopamine.com.np"
+                      title="Visit Dopamine Confectionery website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Aashree Clothing</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Full-Stack Developer (Contract)</p>
+                    <p>The website for a clothing brand.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://aashreeclothing.com"
+                      title="Visit Aashree Clothing website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Mashup Bar</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Web Developer (Contract)</p>
+                    <p>Music and dance bar on the Reeperbahn in Hamburg.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://mashupbar.de"
+                      title="Visit Mashup Bar website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Halo Club</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Web Developer (Contract)</p>
+                    <p>Nightclub and event space in Hamburg.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://halo.club"
+                      title="Visit Halo Club website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Upwork</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Freelance</p>
+                    <p>My freelance work and client reviews.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://www.upwork.com/freelancers/~01f988b1775d874b9c"
+                      title="Visit my Upwork profile"
+                      >See my profile</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Hotel Dolmaling</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Full-Stack Developer (Contract)</p>
+                    <p>Boutique hotel in Kathmandu, a short walk from Boudhanath Stupa.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://hoteldolmaling.com"
+                      title="Visit Hotel Dolmaling website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">The Audio Bee</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Frontend Developer (Late 2024 - 2025)</p>
+                    <p>Speech data for training voice AI.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://audiobee.ai"
+                      title="Visit The Audio Bee website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Parsedom</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Web Scraping Developer (Early - Mid 2024)</p>
+                    <p>Web scraping and data extraction company.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://parsedom.com"
+                      title="Visit Parsedom website"
+                      >Visit website</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+          </ul>
+        </section>
 
-        <ul>
-          <li>
-            <span>Co-founder</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://alchemystudio.work"
-              title="Visit Alchemy Studio website"
-              >Alchemy Studio</a
-            >
-          </li>
-          <li>
-            <span>Lead Software Developer</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://dopamine.com.np"
-              title="Visit Dopamine Confectionery website"
-              >Dopamine Confectionery</a
-            >
-          </li>
-          <li>
-            <span>Full-Stack Developer (Contract)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://aashreeclothing.com"
-              title="Visit Aashree Clothing website"
-              >Aashree Clothing</a
-            >
-          </li>
-          <li>
-            <span>Web Developer (Contract)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://mashupbar.de"
-              title="Visit Mashup Bar website"
-              >Mashup Bar</a
-            >
-          </li>
-          <li>
-            <span>Web Developer (Contract)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://halo.club"
-              title="Visit Halo Club website"
-              >Halo Club</a
-            >
-          </li>
-          <li>
-            <span>Freelance</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.upwork.com/freelancers/~01f988b1775d874b9c"
-              title="Visit my Upwork profile"
-              >Link to my Upwork</a
-            >
-          </li>
-          <li>
-            <span>Full-Stack Developer (Contract)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://hoteldolmaling.com"
-              title="Visit Hotel Dolmaling website"
-              >Hotel Dolmaling</a
-            >
-          </li>
-          <li>
-            <span>Frontend Developer (Late 2024 - 2025)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://audiobee.ai"
-              title="Visit The Audio Bee website"
-              >The Audio Bee</a
-            >
-          </li>
-          <li>
-            <span>Web Scraping Developer (Early - Mid 2024)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://parsedom.com"
-              title="Visit Parsedom website"
-              >Parsedom</a
-            >
-          </li>
-        </ul>
-      </section>
+        <section>
+          <div class="threads title">
+            <canvas aria-hidden="true"></canvas>
+            <div>
+              <h2>Projects</h2>
+            </div>
+          </div>
 
-      <section>
-        <h2>Projects</h2>
+          <ul>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Send</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>
+                      Send files and folders of any size. Peer-to-peer, end-to-end encrypted,
+                      nothing stored on a server.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://send.amanchand.com.np"
+                      title="Try Send live"
+                      >Try it live</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Kode</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>An open-source code compiler that supports over 15 programming languages.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://kode.amanchand.com.np"
+                      title="Try Kode live"
+                      >Try it live</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">NewsBit</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>A newsletter that emails you the latest news and notices from TU IOST.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://newsbit.amanchand.com.np"
+                      title="Try NewsBit live"
+                      >Try it live</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Pokédex</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>
+                      An interactive Pokémon recognition app. Point your camera at anything and see
+                      which Pokémon it most resembles!
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/Pokedex"
+                      title="View Pokédex on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Pixels</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>
+                      An app that scans the entire internet for unauthorized use of your face,
+                      images, videos and deepfakes.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/Pixels"
+                      title="View Pixels on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">Vibes</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>
+                      A TikTok-like, scroll-based binge reading app with 20K+ stories and articles.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/Vibes"
+                      title="View Vibes on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">MenstruaLog</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p>
+                      A browser extension that helps you track your menstrual cycle and sends timely
+                      reminders about your period.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/MenstruaLog-PeriodTrackingExtension"
+                      title="View MenstruaLog on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+          </ul>
+        </section>
 
-        <ul>
-          <li>
-            <span>Send - Peer-to-peer, end-to-end encrypted file sharing</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://send.amanchand.com.np"
-              title="Try Send live"
-              >Try it live</a
-            >
-          </li>
-          <li>
-            <span>Kode - Online code editor/compiler for 15+ languages</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://kode.amanchand.com.np"
-              title="Try Kode live"
-              >Try it live</a
-            >
-          </li>
-          <li>
-            <span>NewsBit - Newsletter for TU IOST news & notices</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://newsbit.amanchand.com.np"
-              title="Try NewsBit live"
-              >Try it live</a
-            >
-          </li>
-          <li>
-            <span>Pokédex - An app to catch 'em all</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/Pokedex"
-              title="View Pokédex on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-          <li>
-            <span>Pixels - Finds misuse of your face & deepfakes online</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/Pixels"
-              title="View Pixels on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-          <li>
-            <span>Vibes - TikTok-like website for binge reading</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/Vibes"
-              title="View Vibes on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-          <li>
-            <span>MenstruaLog - Period tracking browser extension</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/MenstruaLog-PeriodTrackingExtension"
-              title="View MenstruaLog on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-        </ul>
-      </section>
+        <section>
+          <div class="threads title">
+            <canvas aria-hidden="true"></canvas>
+            <div>
+              <h2>Achievements</h2>
+            </div>
+          </div>
 
-      <section>
-        <h2>Achievements</h2>
+          <ul>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">KEC Hackathon 2025</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">1st Runner-Up</p>
+                    <p>
+                      A safety app that records evidence and searches for copies of your photos
+                      online.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/KECIT-Hackathon-2025"
+                      title="View my KECIT Hackathon 2025 project on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">KU Hackfest 2024</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Best OSM Project</p>
+                    <p>
+                      An offline map that warns you about danger zones reported by other people.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/Surakshya-KUHackfest-2024"
+                      title="View my KU Hackfest 2024 project on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">ASCOL Hackfest 2024</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">1st Runner-Up</p>
+                    <p>
+                      An emergency app with silent and loud SOS alerts, fake calls and self-defense
+                      tips.
+                    </p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/Ascol-Hackfest-2024"
+                      title="View my Ascol project on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+            <li class="band">
+              <details>
+                <summary>
+                  <canvas aria-hidden="true"></canvas>
+                  <h3><span class="label">KU Hackfest 2023</span></h3>
+                </summary>
+                <div class="fold threads">
+                  <canvas aria-hidden="true"></canvas>
+                  <div>
+                    <p class="role">Best Health Project</p>
+                    <p>A first aid app with voice control, offline use and location tracking.</p>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href="https://github.com/Aman-in-GitHub/Rakshya-AwardWinningHealthApp"
+                      title="View my KU Hackfest 2023 project on GitHub"
+                      >View on GitHub</a
+                    >
+                  </div>
+                </div>
+              </details>
+              <canvas aria-hidden="true"></canvas>
+            </li>
+          </ul>
+        </section>
+      </main>
 
-        <ul>
-          <li>
-            <span>1st Runner-Up (KEC Hackathon 2025)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/KECIT-Hackathon-2025"
-              title="View my KECIT Hackathon 2025 project on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-          <li>
-            <span>Best OSM Project (KU Hackfest 2024)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/Surakshya-KUHackfest-2024"
-              title="View my Surakshya project on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-          <li>
-            <span>1st Runner-Up (ASCOL Hackfest 2024)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/Ascol-Hackfest-2024"
-              title="View my Ascol project on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-          <li>
-            <span>Best Health Project (KU Hackfest 2023)</span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/Aman-in-GitHub/Rakshya-AwardWinningHealthApp"
-              title="View my Rakshya project on GitHub"
-              >View on GitHub</a
-            >
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Socials</h2>
-
-        <ul>
-          <li>
-            <span>GitHub</span>
+      <footer class="threads">
+        <canvas aria-hidden="true"></canvas>
+        <div>
+          <h2>Send a message</h2>
+          <a
+            class="mail"
+            href="mailto:amanchandinc@gmail.com"
+            title="Send an email at amanchandinc@gmail.com"
+            >amanchandinc@gmail.com</a
+          >
+          <p>
             <a
               target="_blank"
               rel="noopener noreferrer"
               href="https://github.com/Aman-in-GitHub"
               title="Visit my GitHub profile"
-              >https://github.com/Aman-in-GitHub</a
+              >Aman-in-GitHub</a
             >
-          </li>
-          <li>
-            <span>Contact? Send a message at</span>
-            <a href="mailto:amanchandinc@gmail.com" title="Send an email at amanchandinc@gmail.com"
-              >amanchandinc@gmail.com</a
+          </p>
+          <p>
+            Previous portfolios:
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://v4.amanchand.com.np"
+              title="Visit my sixth portfolio"
+              >v4</a
             >
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer>
-      <p>
-        Previous portfolios:
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://v3.amanchand.com.np"
-          title="Visit my fifth portfolio"
-          >v3</a
-        >
-        &middot;
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://v2.amanchand.com.np"
-          title="Visit my fourth portfolio"
-          >v2</a
-        >
-        &middot;
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://v1.amanchand.com.np"
-          title="Visit my third portfolio"
-          >v1</a
-        >
-        &middot;
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://v0.amanchand.com.np"
-          title="Visit my second portfolio"
-          >v0</a
-        >
-        &middot;
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://v-1.amanchand.com.np"
-          title="Visit my first portfolio"
-          >v-1</a
-        >
-      </p>
-    </footer>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://v3.amanchand.com.np"
+              title="Visit my fifth portfolio"
+              >v3</a
+            >
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://v2.amanchand.com.np"
+              title="Visit my fourth portfolio"
+              >v2</a
+            >
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://v1.amanchand.com.np"
+              title="Visit my third portfolio"
+              >v1</a
+            >
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://v0.amanchand.com.np"
+              title="Visit my second portfolio"
+              >v0</a
+            >
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://v-1.amanchand.com.np"
+              title="Visit my first portfolio"
+              >v-1</a
+            >
+          </p>
+        </div>
+      </footer>
+    </div>
 
     <script>
       const birthDate = new Date("2005-11-05T00:00:00");
+      const ageElement = document.getElementById("age");
 
       function updateAge() {
         const now = new Date();
-
-        const ageInMs = now - birthDate;
-        const ageInYears = ageInMs / (365.2425 * 24 * 60 * 60 * 1000);
-
-        const stablePart = ageInYears.toFixed(7);
+        const ageInYears = (now - birthDate) / (365.2425 * 24 * 60 * 60 * 1000);
         const tickerDigit = Math.floor((Date.now() / 100) % 10);
 
-        const isBirthday =
-          now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate();
-
-        const age = document.getElementById("age");
-
-        age.textContent = stablePart + tickerDigit;
-        age.classList.toggle("birthday", isBirthday);
+        ageElement.textContent = ageInYears.toFixed(7) + tickerDigit;
+        ageElement.classList.toggle(
+          "birthday",
+          now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate(),
+        );
       }
 
       updateAge();
-
       setInterval(updateAge, 100);
+
+      {
+        const color = {
+          rose: "#d81e5b",
+          orange: "#f26b1d",
+          ink: "#1c1523",
+          green: "#0b7350",
+          gold: "#f6b51c",
+          white: "#fdfaf5",
+          violet: "#5f2c91",
+          sky: "#1a8ccf",
+          pink: "#f58bb2",
+        };
+
+        const palettes = [
+          ["white", "rose", "ink", "orange"],
+          ["ink", "gold", "rose", "white"],
+          ["orange", "white", "ink", "rose"],
+          ["white", "green", "rose", "gold"],
+          ["rose", "white", "ink", "gold"],
+          ["violet", "orange", "white", "pink"],
+          ["gold", "ink", "rose", "white"],
+          ["white", "sky", "ink", "orange"],
+          ["green", "gold", "white", "rose"],
+          ["pink", "ink", "rose", "white"],
+          ["white", "violet", "orange", "rose"],
+          ["sky", "white", "ink", "gold"],
+        ].map((names) => names.map((name) => color[name]));
+
+        const step = (value, size) => Math.floor(value / size) * size;
+        const motifs = [
+          (a, b, h, m) => {
+            const d = step(a, 2) + b;
+            const corner = h - step(a, 2) + (m - b);
+            if (corner < 4) return 3;
+            if (corner < 7) return 2;
+            return d < 3 ? 1 : d < 5 ? 0 : d < 8 ? 3 : d < 12 ? 1 : d < 14 ? 0 : d < 16 ? 2 : 0;
+          },
+          (a, b, h, m, y) => {
+            const z = (((step(a, 1) + y) % 16) + 16) % 16;
+            return z < 5 ? 1 : z < 7 ? 0 : z < 10 ? 2 : z < 12 ? 0 : z < 14 ? 3 : 0;
+          },
+          (a, b, h, m) => {
+            const t = step(a, 2) - (b - 1) * (h / m);
+            const u = h - step(a, 2) - (m - b) * (h / m);
+            if (t < 0) return t < -5 ? 3 : t < -2.5 ? 0 : 1;
+            return u < 0 ? (u < -4 ? 1 : 2) : 0;
+          },
+          (a, b, h, m) => {
+            const big = Math.max(a, b);
+            const small = Math.min(a, b);
+            if (a + b < 4) return 3;
+            if (big < m - 2 && small < 4 && small + 1 < big && big - small > 1)
+              return big > m - 5 ? 2 : 1;
+            if (Math.abs(a - b) < 3 && big < m - 4) return 2;
+            return h - a + b < 5 ? 3 : h - a + b < 8 ? 1 : 0;
+          },
+          (a, b, h, m) => {
+            const s = step(a, 2);
+            if (s < b * 0.8) return b - s < 4 ? 2 : 1;
+            const lozenge = h - s + b * 0.8;
+            return lozenge < 3 ? 1 : lozenge < 6 ? 3 : lozenge < 8 ? 2 : 0;
+          },
+          (a, b, h, m, y, x) => {
+            const p = Math.abs((x % 12) - 5.5);
+            const q = Math.abs(((((y + 5.5) % 12) + 12) % 12) - 5.5);
+            const d = p + q;
+            return d < 2 ? 3 : d < 4.5 ? 1 : d < 6 ? 0 : 2;
+          },
+        ];
+
+        const order = [0, 5, 4, 3, 2, 1, 4, 0, 5, 4, 3, 2, 4, 1, 0, 5, 4, 3, 1, 2];
+
+        const shade = (hex, by) =>
+          "#" +
+          [1, 3, 5]
+            .map((i) => Math.round(Math.min(255, parseInt(hex.slice(i, i + 2), 16) * by)))
+            .map((v) => v.toString(16).padStart(2, "0"))
+            .join("");
+
+        const cloth = document.querySelector(".cloth");
+        const bands = [...document.querySelectorAll(".band")];
+        const HALF = 17;
+        let width = 0;
+        let ratio = 1;
+
+        function weave(index) {
+          const size = width < 700 ? 3 : 64 / HALF;
+          const columns = Math.ceil(width / size) + 1;
+          const palette = palettes[index % palettes.length];
+          const tones = palette.map((hex) => [hex, shade(hex, 0.87), shade(hex, 1.1)]);
+          const motif = motifs[order[index % order.length]];
+          const repeat = [32, 32, 28, 34, 30, 24][motifs.indexOf(motif)];
+          const reach = HALF - 4;
+          const offset = repeat * 40 - Math.floor(columns / 2) + repeat / 2;
+          const sheet = document.createElement("canvas");
+          sheet.width = width * ratio;
+          sheet.height = HALF * 2 * size * ratio;
+          const c = sheet.getContext("2d");
+          c.scale(ratio, ratio);
+
+          for (let row = 0; row < HALF * 2; row++) {
+            const y = row - HALF + 0.5;
+            const b = Math.abs(y);
+            for (let column = 0; column < columns; column++) {
+              const x = (column + offset) % repeat;
+              const a = Math.abs(x - repeat / 2 + 0.5);
+              let thread;
+              if (b > HALF - 1) thread = 2;
+              else if (b > HALF - 2) thread = 0;
+              else if (b > HALF - 3) thread = (column >> 1) & 1 ? 3 : 1;
+              else if (b > reach) thread = 0;
+              else thread = motif(a, b, repeat / 2, reach, y, x);
+
+              const over = (row + column) & 1;
+              const px = column * size;
+              const py = row * size;
+              c.fillStyle = tones[thread][over];
+              c.fillRect(px, py, size + 0.5, size + 0.5);
+              c.fillStyle = tones[thread][over ? 0 : 2];
+              if (over) c.fillRect(px + size * 0.28, py, size * 0.44, size);
+              else c.fillRect(px, py + size * 0.22, size, size * 0.4);
+            }
+          }
+          return sheet;
+        }
+
+        function paint(band, index) {
+          const sheet = weave(index);
+          band.querySelectorAll("summary > canvas, :scope > canvas").forEach((canvas, half) => {
+            canvas.width = width * ratio;
+            canvas.height = canvas.clientHeight * ratio;
+            const { width: w, height: h } = canvas;
+            canvas
+              .getContext("2d")
+              .drawImage(
+                sheet,
+                0,
+                half * (sheet.height / 2),
+                sheet.width,
+                sheet.height / 2,
+                0,
+                0,
+                w,
+                h,
+              );
+          });
+        }
+
+        const spools = [
+          ["rose", "orange", "ink", "gold", "green", "sky", "violet", "pink"],
+          ["sky", "ink", "gold", "rose", "violet", "orange", "green"],
+          ["green", "rose", "orange", "violet", "gold", "ink", "sky"],
+        ].map((names) => names.map((name) => color[name]));
+
+        const titles = [...document.querySelectorAll(".threads.title, header")];
+
+        class Threads {
+          constructor(element, index) {
+            this.element = element;
+            this.canvas = element.querySelector("canvas");
+            this.content = element.querySelector("div");
+            this.band = element.closest(".band");
+            this.ends = element.matches("footer");
+            this.colors = this.band
+              ? palettes[bands.indexOf(this.band) % palettes.length].filter(
+                  (hex) => hex !== color.white,
+                )
+              : spools[this.ends ? 0 : index && Math.max(0, titles.indexOf(element) - 1) % 3];
+            new ResizeObserver(() => this.size()).observe(element);
+          }
+
+          size() {
+            const box = this.element.getBoundingClientRect();
+            this.w = box.width;
+            this.h = box.height;
+            this.canvas.width = this.w * ratio;
+            this.canvas.height = this.h * ratio;
+            this.count = Math.round(this.w / (this.w < 700 ? 6.5 : 8.2) / 10) * 10;
+            this.hole = Math.min(
+              this.w * 0.45,
+              this.content.offsetWidth / 2 + (this.w < 700 ? 0 : 14),
+            );
+            this.draw();
+          }
+
+          at(i) {
+            const x = ((i + 0.5) * this.w) / this.count;
+            const middle = this.w / 2;
+            const squeeze = (middle - this.hole) / middle;
+            return [x, x < middle ? x * squeeze : this.w - (this.w - x) * squeeze];
+          }
+
+          draw() {
+            const c = this.canvas.getContext("2d");
+            const tassel = this.ends ? 74 : 0;
+            const h = this.h - tassel;
+            c.setTransform(ratio, 0, 0, ratio, 0, 0);
+            c.lineWidth = 1.6;
+            c.lineCap = "round";
+
+            for (let i = 0; i < this.count; i++) {
+              const [x, q] = this.at(i);
+              const group = Math.floor(i / 5);
+              const end = this.ends ? ((group * 5 + 2.5) * this.w) / this.count : x;
+              c.strokeStyle = this.colors[group % this.colors.length];
+              c.beginPath();
+              c.moveTo(x, 0);
+              c.bezierCurveTo(x, h * 0.13, q, h * 0.13, q, h * 0.36);
+              c.lineTo(q, h * 0.64);
+              c.bezierCurveTo(q, h * 0.87, end, h * 0.85, end, h);
+              if (this.ends) {
+                const lean = (i % 5) - 2;
+                c.moveTo(end, h);
+                c.quadraticCurveTo(
+                  end + lean * 3.4,
+                  h + 20,
+                  end + lean * 3.6,
+                  h + 52 + ((i * 7) % 4) * 4,
+                );
+              }
+              c.stroke();
+              if (this.ends && i % 5 === 4) {
+                c.fillStyle = c.strokeStyle;
+                c.beginPath();
+                c.ellipse(end, h, 4.4, 5.4, 0, 0, Math.PI * 2);
+                c.fill();
+              }
+            }
+          }
+        }
+
+        const threads = [...document.querySelectorAll(".threads")].map(
+          (element, index) => new Threads(element, index),
+        );
+
+        let timer;
+
+        function paintAll() {
+          const later = bands.filter((band, index) => {
+            const { top, bottom } = band.getBoundingClientRect();
+            if (bottom < 0 || top > innerHeight) return true;
+            paint(band, index);
+          });
+
+          clearTimeout(timer);
+          timer = setTimeout(function next() {
+            const band = later.shift();
+            if (!band) return;
+            paint(band, bands.indexOf(band));
+            timer = setTimeout(next);
+          });
+        }
+
+        function layout() {
+          const next = cloth.clientWidth;
+          const sharp = Math.min(2, devicePixelRatio || 1);
+          if (next === width && sharp === ratio) return;
+          width = next;
+          ratio = sharp;
+          threads.forEach((group) => group.size());
+          paintAll();
+        }
+
+        layout();
+        addEventListener("resize", layout);
+        document.fonts.ready.then(() => threads.forEach((group) => group.size()));
+        addEventListener("beforeprint", () => bands.forEach(paint));
+      }
     </script>
   </body>
 </html>

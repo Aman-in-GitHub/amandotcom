@@ -1,50 +1,44 @@
 # Aman Chand
 
-> Full-stack software developer from Nepal with 3+ years of experience building web and mobile products. Specializing in Node.js, React, React Native, Flutter, Android, iOS, and web scraping.
+> Full-stack software developer from Nepal with 3+ years of experience building web and mobile products. Specializes in Node.js, React, React Native, Flutter, Android, iOS, and web scraping.
 
-Born 2005-11-05 in Nepal. Alumnus of Tribhuvan University. Currently Co-founder of Alchemy Studio and Lead Software Developer at Dopamine Confectionery. Speaks English, Nepali, and Hindi. Available for freelance and contract work.
-
-- Site: https://amanchand.com.np
-- Email: amanchandinc@gmail.com
+Born 2005-11-05 in Nepal. Alumnus of Tribhuvan University. Currently Co-founder of Alchemy Studio and Lead Software Developer at Dopamine Confectionery. Speaks English, Nepali, and Hindi. Available for freelance and contract work at amanchandinc@gmail.com.
 
 ## Experience
 
-- [Alchemy Studio](https://alchemystudio.work): Co-founder (present).
-- [Dopamine Confectionery](https://dopamine.com.np): Lead Software Developer (present).
-- [Aashree Clothing](https://aashreeclothing.com): Full-Stack Developer (contract).
-- [Mashup Bar](https://mashupbar.de): Web Developer (contract).
-- [Halo Club](https://halo.club): Web Developer (contract).
-- [Hotel Dolmaling](https://hoteldolmaling.com): Full-Stack Developer (contract).
-- [The Audio Bee](https://audiobee.ai): Frontend Developer (late 2024–2025).
-- [Parsedom](https://parsedom.com): Web Scraping Developer (early–mid 2024).
-- [Upwork profile](https://www.upwork.com/freelancers/~01f988b1775d874b9c): Freelance work and client reviews.
+- [Alchemy Studio](https://alchemystudio.work): Co-founder (present). Software and design studio in Nepal.
+- [Dopamine Confectionery](https://dopamine.com.np): Lead Software Developer (present). Bean-to-bar chocolate, handmade in Butwal.
+- [Aashree Clothing](https://aashreeclothing.com): Full-Stack Developer (contract). Clothing brand.
+- [Mashup Bar](https://mashupbar.de): Web Developer (contract). Music and dance bar in Hamburg.
+- [Halo Club](https://halo.club): Web Developer (contract). Nightclub and event space in Hamburg.
+- [Upwork](https://www.upwork.com/freelancers/~01f988b1775d874b9c): Freelance work and client reviews.
+- [Hotel Dolmaling](https://hoteldolmaling.com): Full-Stack Developer (contract). Boutique hotel in Kathmandu.
+- [The Audio Bee](https://audiobee.ai): Frontend Developer (late 2024 to 2025). Speech data for training voice AI.
+- [Parsedom](https://parsedom.com): Web Scraping Developer (early to mid 2024). Web scraping and data extraction company.
 
 ## Projects
 
-- [Send](https://send.amanchand.com.np): Peer-to-peer, end-to-end encrypted file sharing.
-- [Kode](https://kode.amanchand.com.np): Online code editor/compiler for 15+ languages.
-- [NewsBit](https://newsbit.amanchand.com.np): Newsletter that emails new TU IOST news and notices.
-- [Pokédex](https://github.com/Aman-in-GitHub/Pokedex): An app to catch 'em all.
+- [Send](https://send.amanchand.com.np): Peer-to-peer, end-to-end encrypted sharing for files and folders of any size.
+- [Kode](https://kode.amanchand.com.np): Open-source code compiler that supports over 15 programming languages.
+- [NewsBit](https://newsbit.amanchand.com.np): Newsletter that emails the latest news and notices from TU IOST.
+- [Pokédex](https://github.com/Aman-in-GitHub/Pokedex): Pokémon recognition app that uses the phone's camera.
 - [Pixels](https://github.com/Aman-in-GitHub/Pixels): App that scans the internet for unauthorized use of your face, images, videos and deepfakes.
-- [Vibes](https://github.com/Aman-in-GitHub/Vibes): TikTok-like website for binge reading.
-- [MenstruaLog](https://github.com/Aman-in-GitHub/MenstruaLog-PeriodTrackingExtension): Browser extension for tracking period cycles and reminders.
+- [Vibes](https://github.com/Aman-in-GitHub/Vibes): TikTok-like, scroll-based binge reading app with 20K+ stories and articles.
+- [MenstruaLog](https://github.com/Aman-in-GitHub/MenstruaLog-PeriodTrackingExtension): Browser extension for period tracking and reminders.
 
 ## Achievements
 
-- [KEC Hackathon 2025](https://github.com/Aman-in-GitHub/KECIT-Hackathon-2025): 1st Runner-Up.
-- [KU Hackfest 2024 — Surakshya](https://github.com/Aman-in-GitHub/Surakshya-KUHackfest-2024): Best OSM Project.
-- [ASCOL Hackfest 2024](https://github.com/Aman-in-GitHub/Ascol-Hackfest-2024): 1st Runner-Up.
-- [KU Hackfest 2023 — Rakshya](https://github.com/Aman-in-GitHub/Rakshya-AwardWinningHealthApp): Best Health Project.
+- [KEC Hackathon 2025](https://github.com/Aman-in-GitHub/KECIT-Hackathon-2025): 1st Runner-Up. Safety app that records evidence and searches for copies of your photos online.
+- [KU Hackfest 2024](https://github.com/Aman-in-GitHub/Surakshya-KUHackfest-2024): Best OSM Project. Offline map that warns about reported danger zones.
+- [ASCOL Hackfest 2024](https://github.com/Aman-in-GitHub/Ascol-Hackfest-2024): 1st Runner-Up. Emergency app with SOS alerts, fake calls and self-defense tips.
+- [KU Hackfest 2023](https://github.com/Aman-in-GitHub/Rakshya-AwardWinningHealthApp): Best Health Project. First aid app with voice control, offline use and location tracking.
 
-## Socials
+## Links
 
 - [GitHub](https://github.com/Aman-in-GitHub): Source code and open-source work.
-- [Email](mailto:amanchandinc@gmail.com): Direct contact for work inquiries.
-
-## Optional
-
-- [Fifth portfolio](https://v3.amanchand.com.np): Previous portfolio version.
-- [Fourth portfolio](https://v2.amanchand.com.np): Previous portfolio version.
-- [Third portfolio](https://v1.amanchand.com.np): Previous portfolio version.
-- [Second portfolio](https://v0.amanchand.com.np): Previous portfolio version.
-- [First portfolio](https://v-1.amanchand.com.np): Previous portfolio version.
+- [Portfolio v4](https://v4.amanchand.com.np): Previous portfolio.
+- [Portfolio v3](https://v3.amanchand.com.np): Previous portfolio.
+- [Portfolio v2](https://v2.amanchand.com.np): Previous portfolio.
+- [Portfolio v1](https://v1.amanchand.com.np): Previous portfolio.
+- [Portfolio v0](https://v0.amanchand.com.np): Previous portfolio.
+- [Portfolio v-1](https://v-1.amanchand.com.np): Previous portfolio.

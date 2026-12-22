@@ -56,6 +56,7 @@
       }
 
       :root {
+        overflow-y: scroll;
         color-scheme: light;
         -webkit-tap-highlight-color: transparent;
         scrollbar-color: var(--ink) var(--page);
@@ -105,6 +106,10 @@
       }
 
       h1 {
+        display: grid;
+        justify-content: center;
+        width: 2.55em;
+        margin-inline: auto;
         font-size: clamp(4.5rem, 11.5vw, 10rem);
         font-weight: 750;
         line-height: 0.84;
@@ -180,6 +185,12 @@
 
       .title {
         min-height: 190px;
+      }
+
+      section:first-child h2 {
+        display: grid;
+        justify-content: center;
+        width: 5.09em;
       }
 
       summary > canvas,
@@ -423,6 +434,335 @@
           "https://github.com/Aman-in-GitHub",
           "https://www.upwork.com/freelancers/~01f988b1775d874b9c"
         ]
+      }
+    </script>
+
+    <script>
+      const birthDate = new Date("2005-11-05T00:00:00");
+      let ageElement;
+
+      function updateAge() {
+        const now = new Date();
+        const ageInYears = (now - birthDate) / (365.2425 * 24 * 60 * 60 * 1000);
+        const tickerDigit = Math.floor((Date.now() / 100) % 10);
+
+        ageElement.textContent = ageInYears.toFixed(7) + tickerDigit;
+        ageElement.classList.toggle(
+          "birthday",
+          now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate(),
+        );
+      }
+
+      {
+        const color = {
+          rose: "#d81e5b",
+          orange: "#f26b1d",
+          ink: "#1c1523",
+          green: "#0b7350",
+          gold: "#f6b51c",
+          white: "#fdfaf5",
+          violet: "#5f2c91",
+          sky: "#1a8ccf",
+          pink: "#f58bb2",
+        };
+
+        const palettes = [
+          ["white", "rose", "ink", "orange"],
+          ["ink", "gold", "rose", "white"],
+          ["orange", "white", "ink", "rose"],
+          ["white", "green", "rose", "gold"],
+          ["rose", "white", "ink", "gold"],
+          ["violet", "orange", "white", "pink"],
+          ["gold", "ink", "rose", "white"],
+          ["white", "sky", "ink", "orange"],
+          ["green", "gold", "white", "rose"],
+          ["pink", "ink", "rose", "white"],
+          ["white", "violet", "orange", "rose"],
+          ["sky", "white", "ink", "gold"],
+        ].map((names) => names.map((name) => color[name]));
+
+        const step = (value, size) => Math.floor(value / size) * size;
+        const motifs = [
+          (a, b, h, m) => {
+            const d = step(a, 2) + b;
+            const corner = h - step(a, 2) + (m - b);
+            if (corner < 4) return 3;
+            if (corner < 7) return 2;
+            return d < 3 ? 1 : d < 5 ? 0 : d < 8 ? 3 : d < 12 ? 1 : d < 14 ? 0 : d < 16 ? 2 : 0;
+          },
+          (a, b, h, m, y) => {
+            const z = (((step(a, 1) + y) % 16) + 16) % 16;
+            return z < 5 ? 1 : z < 7 ? 0 : z < 10 ? 2 : z < 12 ? 0 : z < 14 ? 3 : 0;
+          },
+          (a, b, h, m) => {
+            const t = step(a, 2) - (b - 1) * (h / m);
+            const u = h - step(a, 2) - (m - b) * (h / m);
+            if (t < 0) return t < -5 ? 3 : t < -2.5 ? 0 : 1;
+            return u < 0 ? (u < -4 ? 1 : 2) : 0;
+          },
+          (a, b, h, m) => {
+            const big = Math.max(a, b);
+            const small = Math.min(a, b);
+            if (a + b < 4) return 3;
+            if (big < m - 2 && small < 4 && small + 1 < big && big - small > 1)
+              return big > m - 5 ? 2 : 1;
+            if (Math.abs(a - b) < 3 && big < m - 4) return 2;
+            return h - a + b < 5 ? 3 : h - a + b < 8 ? 1 : 0;
+          },
+          (a, b, h, m) => {
+            const s = step(a, 2);
+            if (s < b * 0.8) return b - s < 4 ? 2 : 1;
+            const lozenge = h - s + b * 0.8;
+            return lozenge < 3 ? 1 : lozenge < 6 ? 3 : lozenge < 8 ? 2 : 0;
+          },
+          (a, b, h, m, y, x) => {
+            const p = Math.abs((x % 12) - 5.5);
+            const q = Math.abs(((((y + 5.5) % 12) + 12) % 12) - 5.5);
+            const d = p + q;
+            return d < 2 ? 3 : d < 4.5 ? 1 : d < 6 ? 0 : 2;
+          },
+        ];
+
+        const order = [0, 5, 4, 3, 2, 1, 4, 0, 5, 4, 3, 2, 4, 1, 0, 5, 4, 3, 1, 2];
+
+        const shade = (hex, by) =>
+          "#" +
+          [1, 3, 5]
+            .map((i) => Math.round(Math.min(255, parseInt(hex.slice(i, i + 2), 16) * by)))
+            .map((v) => v.toString(16).padStart(2, "0"))
+            .join("");
+
+        const bands = [];
+        let cloth;
+        const HALF = 17;
+        let width = 0;
+        let ratio = 1;
+
+        function weave(index) {
+          const size = width < 700 ? 3 : 64 / HALF;
+          const columns = Math.ceil(width / size) + 1;
+          const palette = palettes[index % palettes.length];
+          const tones = palette.map((hex) => [hex, shade(hex, 0.87), shade(hex, 1.1)]);
+          const motif = motifs[order[index % order.length]];
+          const repeat = [32, 32, 28, 34, 30, 24][motifs.indexOf(motif)];
+          const reach = HALF - 4;
+          const offset = repeat * 40 - Math.floor(columns / 2) + repeat / 2;
+          const sheet = document.createElement("canvas");
+          sheet.width = width * ratio;
+          sheet.height = HALF * 2 * size * ratio;
+          const c = sheet.getContext("2d");
+          c.scale(ratio, ratio);
+
+          for (let row = 0; row < HALF * 2; row++) {
+            const y = row - HALF + 0.5;
+            const b = Math.abs(y);
+            for (let column = 0; column < columns; column++) {
+              const x = (column + offset) % repeat;
+              const a = Math.abs(x - repeat / 2 + 0.5);
+              let thread;
+              if (b > HALF - 1) thread = 2;
+              else if (b > HALF - 2) thread = 0;
+              else if (b > HALF - 3) thread = (column >> 1) & 1 ? 3 : 1;
+              else if (b > reach) thread = 0;
+              else thread = motif(a, b, repeat / 2, reach, y, x);
+
+              const over = (row + column) & 1;
+              const px = column * size;
+              const py = row * size;
+              c.fillStyle = tones[thread][over];
+              c.fillRect(px, py, size + 0.5, size + 0.5);
+              c.fillStyle = tones[thread][over ? 0 : 2];
+              if (over) c.fillRect(px + size * 0.28, py, size * 0.44, size);
+              else c.fillRect(px, py + size * 0.22, size, size * 0.4);
+            }
+          }
+          return sheet;
+        }
+
+        function paint(band, index) {
+          const sheet = weave(index);
+          band.querySelectorAll("summary > canvas, :scope > canvas").forEach((canvas, half) => {
+            canvas.width = width * ratio;
+            canvas.height = canvas.clientHeight * ratio;
+            const { width: w, height: h } = canvas;
+            canvas
+              .getContext("2d")
+              .drawImage(
+                sheet,
+                0,
+                half * (sheet.height / 2),
+                sheet.width,
+                sheet.height / 2,
+                0,
+                0,
+                w,
+                h,
+              );
+          });
+        }
+
+        const spools = [
+          ["rose", "orange", "ink", "gold", "green", "sky", "violet", "pink"],
+          ["sky", "ink", "gold", "rose", "violet", "orange", "green"],
+          ["green", "rose", "orange", "violet", "gold", "ink", "sky"],
+        ].map((names) => names.map((name) => color[name]));
+
+        const titles = [];
+
+        class Threads {
+          constructor(element, index) {
+            this.element = element;
+            this.canvas = element.querySelector("canvas");
+            this.content = element.querySelector("div");
+            this.band = element.closest(".band");
+            this.ends = element.matches("footer");
+            this.colors = this.band
+              ? palettes[bands.indexOf(this.band) % palettes.length].filter(
+                  (hex) => hex !== color.white,
+                )
+              : spools[this.ends ? 0 : index && Math.max(0, titles.indexOf(element) - 1) % 3];
+            new ResizeObserver(() => this.size()).observe(element);
+          }
+
+          size() {
+            const box = this.element.getBoundingClientRect();
+            this.w = box.width;
+            this.h = box.height;
+            this.canvas.width = this.w * ratio;
+            this.canvas.height = this.h * ratio;
+            this.count = Math.round(this.w / (this.w < 700 ? 6.5 : 8.2) / 10) * 10;
+            this.hole = Math.min(
+              this.w * 0.45,
+              this.content.offsetWidth / 2 + (this.w < 700 ? 0 : 14),
+            );
+            this.draw();
+          }
+
+          at(i) {
+            const x = ((i + 0.5) * this.w) / this.count;
+            const middle = this.w / 2;
+            const squeeze = (middle - this.hole) / middle;
+            return [x, x < middle ? x * squeeze : this.w - (this.w - x) * squeeze];
+          }
+
+          draw() {
+            const c = this.canvas.getContext("2d");
+            const tassel = this.ends ? 74 : 0;
+            const h = this.h - tassel;
+            c.setTransform(ratio, 0, 0, ratio, 0, 0);
+            c.lineWidth = 1.6;
+            c.lineCap = "round";
+
+            for (let i = 0; i < this.count; i++) {
+              const [x, q] = this.at(i);
+              const group = Math.floor(i / 5);
+              const end = this.ends ? ((group * 5 + 2.5) * this.w) / this.count : x;
+              c.strokeStyle = this.colors[group % this.colors.length];
+              c.beginPath();
+              c.moveTo(x, 0);
+              c.bezierCurveTo(x, h * 0.13, q, h * 0.13, q, h * 0.36);
+              c.lineTo(q, h * 0.64);
+              c.bezierCurveTo(q, h * 0.87, end, h * 0.85, end, h);
+              if (this.ends) {
+                const lean = (i % 5) - 2;
+                c.moveTo(end, h);
+                c.quadraticCurveTo(
+                  end + lean * 3.4,
+                  h + 20,
+                  end + lean * 3.6,
+                  h + 52 + ((i * 7) % 4) * 4,
+                );
+              }
+              c.stroke();
+              if (this.ends && i % 5 === 4) {
+                c.fillStyle = c.strokeStyle;
+                c.beginPath();
+                c.ellipse(end, h, 4.4, 5.4, 0, 0, Math.PI * 2);
+                c.fill();
+              }
+            }
+          }
+        }
+
+        const threads = [];
+        const seen = new Set();
+        let waiting = [];
+        let timer;
+
+        function paintVisible() {
+          waiting = waiting.filter((band) => {
+            const { top, bottom } = band.getBoundingClientRect();
+            if (bottom < 0 || top > innerHeight) return true;
+            paint(band, bands.indexOf(band));
+          });
+        }
+
+        function paintRest() {
+          clearTimeout(timer);
+          timer = setTimeout(function next() {
+            const band = waiting.shift();
+            if (!band) return;
+            paint(band, bands.indexOf(band));
+            timer = setTimeout(next);
+          });
+        }
+
+        function layout() {
+          const next = cloth.clientWidth;
+          const sharp = Math.min(2, devicePixelRatio || 1);
+          if (next === width && sharp === ratio) return;
+          width = next;
+          ratio = sharp;
+          threads.forEach((group) => group.size());
+          waiting = [...bands];
+          paintVisible();
+          if (document.readyState !== "loading") paintRest();
+        }
+
+        function sew() {
+          cloth ??= document.querySelector(".cloth");
+          if (!cloth) return;
+          layout();
+
+          for (const element of document.querySelectorAll("header, .title, .band, footer")) {
+            if (seen.has(element)) continue;
+            const arriving = document.readyState === "loading" && !element.nextSibling;
+            element.style.visibility = arriving ? "hidden" : "";
+            if (arriving) continue;
+            seen.add(element);
+
+            if (element.matches(".band")) {
+              bands.push(element);
+              waiting.push(element);
+              threads.push(new Threads(element.querySelector(".threads"), threads.length));
+              continue;
+            }
+
+            if (element.matches("header")) {
+              ageElement = document.getElementById("age");
+              updateAge();
+              setInterval(updateAge, 100);
+            }
+            if (!element.matches("footer")) titles.push(element);
+            const group = new Threads(element, threads.length);
+            threads.push(group);
+            group.size();
+          }
+          paintVisible();
+        }
+
+        const parsing = new MutationObserver(sew);
+        parsing.observe(document, { childList: true, subtree: true });
+
+        document.addEventListener("DOMContentLoaded", () => {
+          parsing.disconnect();
+          sew();
+          paintRest();
+          document.fonts.ready.then(() => threads.forEach((group) => group.size()));
+        });
+        addEventListener("scroll", paintVisible, { passive: true });
+        addEventListener("resize", () => cloth && layout());
+        addEventListener("beforeprint", () => bands.forEach(paint));
       }
     </script>
   </head>
@@ -953,12 +1293,14 @@
         <canvas aria-hidden="true"></canvas>
         <div>
           <h2>Send a message</h2>
+          <!--email_off-->
           <a
             class="mail"
             href="mailto:amanchandinc@gmail.com"
             title="Send an email at amanchandinc@gmail.com"
             >amanchandinc@gmail.com</a
           >
+          <!--/email_off-->
           <p>
             <a
               target="_blank"
@@ -1016,294 +1358,5 @@
         </div>
       </footer>
     </div>
-
-    <script>
-      const birthDate = new Date("2005-11-05T00:00:00");
-      const ageElement = document.getElementById("age");
-
-      function updateAge() {
-        const now = new Date();
-        const ageInYears = (now - birthDate) / (365.2425 * 24 * 60 * 60 * 1000);
-        const tickerDigit = Math.floor((Date.now() / 100) % 10);
-
-        ageElement.textContent = ageInYears.toFixed(7) + tickerDigit;
-        ageElement.classList.toggle(
-          "birthday",
-          now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate(),
-        );
-      }
-
-      updateAge();
-      setInterval(updateAge, 100);
-
-      {
-        const color = {
-          rose: "#d81e5b",
-          orange: "#f26b1d",
-          ink: "#1c1523",
-          green: "#0b7350",
-          gold: "#f6b51c",
-          white: "#fdfaf5",
-          violet: "#5f2c91",
-          sky: "#1a8ccf",
-          pink: "#f58bb2",
-        };
-
-        const palettes = [
-          ["white", "rose", "ink", "orange"],
-          ["ink", "gold", "rose", "white"],
-          ["orange", "white", "ink", "rose"],
-          ["white", "green", "rose", "gold"],
-          ["rose", "white", "ink", "gold"],
-          ["violet", "orange", "white", "pink"],
-          ["gold", "ink", "rose", "white"],
-          ["white", "sky", "ink", "orange"],
-          ["green", "gold", "white", "rose"],
-          ["pink", "ink", "rose", "white"],
-          ["white", "violet", "orange", "rose"],
-          ["sky", "white", "ink", "gold"],
-        ].map((names) => names.map((name) => color[name]));
-
-        const step = (value, size) => Math.floor(value / size) * size;
-        const motifs = [
-          (a, b, h, m) => {
-            const d = step(a, 2) + b;
-            const corner = h - step(a, 2) + (m - b);
-            if (corner < 4) return 3;
-            if (corner < 7) return 2;
-            return d < 3 ? 1 : d < 5 ? 0 : d < 8 ? 3 : d < 12 ? 1 : d < 14 ? 0 : d < 16 ? 2 : 0;
-          },
-          (a, b, h, m, y) => {
-            const z = (((step(a, 1) + y) % 16) + 16) % 16;
-            return z < 5 ? 1 : z < 7 ? 0 : z < 10 ? 2 : z < 12 ? 0 : z < 14 ? 3 : 0;
-          },
-          (a, b, h, m) => {
-            const t = step(a, 2) - (b - 1) * (h / m);
-            const u = h - step(a, 2) - (m - b) * (h / m);
-            if (t < 0) return t < -5 ? 3 : t < -2.5 ? 0 : 1;
-            return u < 0 ? (u < -4 ? 1 : 2) : 0;
-          },
-          (a, b, h, m) => {
-            const big = Math.max(a, b);
-            const small = Math.min(a, b);
-            if (a + b < 4) return 3;
-            if (big < m - 2 && small < 4 && small + 1 < big && big - small > 1)
-              return big > m - 5 ? 2 : 1;
-            if (Math.abs(a - b) < 3 && big < m - 4) return 2;
-            return h - a + b < 5 ? 3 : h - a + b < 8 ? 1 : 0;
-          },
-          (a, b, h, m) => {
-            const s = step(a, 2);
-            if (s < b * 0.8) return b - s < 4 ? 2 : 1;
-            const lozenge = h - s + b * 0.8;
-            return lozenge < 3 ? 1 : lozenge < 6 ? 3 : lozenge < 8 ? 2 : 0;
-          },
-          (a, b, h, m, y, x) => {
-            const p = Math.abs((x % 12) - 5.5);
-            const q = Math.abs(((((y + 5.5) % 12) + 12) % 12) - 5.5);
-            const d = p + q;
-            return d < 2 ? 3 : d < 4.5 ? 1 : d < 6 ? 0 : 2;
-          },
-        ];
-
-        const order = [0, 5, 4, 3, 2, 1, 4, 0, 5, 4, 3, 2, 4, 1, 0, 5, 4, 3, 1, 2];
-
-        const shade = (hex, by) =>
-          "#" +
-          [1, 3, 5]
-            .map((i) => Math.round(Math.min(255, parseInt(hex.slice(i, i + 2), 16) * by)))
-            .map((v) => v.toString(16).padStart(2, "0"))
-            .join("");
-
-        const cloth = document.querySelector(".cloth");
-        const bands = [...document.querySelectorAll(".band")];
-        const HALF = 17;
-        let width = 0;
-        let ratio = 1;
-
-        function weave(index) {
-          const size = width < 700 ? 3 : 64 / HALF;
-          const columns = Math.ceil(width / size) + 1;
-          const palette = palettes[index % palettes.length];
-          const tones = palette.map((hex) => [hex, shade(hex, 0.87), shade(hex, 1.1)]);
-          const motif = motifs[order[index % order.length]];
-          const repeat = [32, 32, 28, 34, 30, 24][motifs.indexOf(motif)];
-          const reach = HALF - 4;
-          const offset = repeat * 40 - Math.floor(columns / 2) + repeat / 2;
-          const sheet = document.createElement("canvas");
-          sheet.width = width * ratio;
-          sheet.height = HALF * 2 * size * ratio;
-          const c = sheet.getContext("2d");
-          c.scale(ratio, ratio);
-
-          for (let row = 0; row < HALF * 2; row++) {
-            const y = row - HALF + 0.5;
-            const b = Math.abs(y);
-            for (let column = 0; column < columns; column++) {
-              const x = (column + offset) % repeat;
-              const a = Math.abs(x - repeat / 2 + 0.5);
-              let thread;
-              if (b > HALF - 1) thread = 2;
-              else if (b > HALF - 2) thread = 0;
-              else if (b > HALF - 3) thread = (column >> 1) & 1 ? 3 : 1;
-              else if (b > reach) thread = 0;
-              else thread = motif(a, b, repeat / 2, reach, y, x);
-
-              const over = (row + column) & 1;
-              const px = column * size;
-              const py = row * size;
-              c.fillStyle = tones[thread][over];
-              c.fillRect(px, py, size + 0.5, size + 0.5);
-              c.fillStyle = tones[thread][over ? 0 : 2];
-              if (over) c.fillRect(px + size * 0.28, py, size * 0.44, size);
-              else c.fillRect(px, py + size * 0.22, size, size * 0.4);
-            }
-          }
-          return sheet;
-        }
-
-        function paint(band, index) {
-          const sheet = weave(index);
-          band.querySelectorAll("summary > canvas, :scope > canvas").forEach((canvas, half) => {
-            canvas.width = width * ratio;
-            canvas.height = canvas.clientHeight * ratio;
-            const { width: w, height: h } = canvas;
-            canvas
-              .getContext("2d")
-              .drawImage(
-                sheet,
-                0,
-                half * (sheet.height / 2),
-                sheet.width,
-                sheet.height / 2,
-                0,
-                0,
-                w,
-                h,
-              );
-          });
-        }
-
-        const spools = [
-          ["rose", "orange", "ink", "gold", "green", "sky", "violet", "pink"],
-          ["sky", "ink", "gold", "rose", "violet", "orange", "green"],
-          ["green", "rose", "orange", "violet", "gold", "ink", "sky"],
-        ].map((names) => names.map((name) => color[name]));
-
-        const titles = [...document.querySelectorAll(".threads.title, header")];
-
-        class Threads {
-          constructor(element, index) {
-            this.element = element;
-            this.canvas = element.querySelector("canvas");
-            this.content = element.querySelector("div");
-            this.band = element.closest(".band");
-            this.ends = element.matches("footer");
-            this.colors = this.band
-              ? palettes[bands.indexOf(this.band) % palettes.length].filter(
-                  (hex) => hex !== color.white,
-                )
-              : spools[this.ends ? 0 : index && Math.max(0, titles.indexOf(element) - 1) % 3];
-            new ResizeObserver(() => this.size()).observe(element);
-          }
-
-          size() {
-            const box = this.element.getBoundingClientRect();
-            this.w = box.width;
-            this.h = box.height;
-            this.canvas.width = this.w * ratio;
-            this.canvas.height = this.h * ratio;
-            this.count = Math.round(this.w / (this.w < 700 ? 6.5 : 8.2) / 10) * 10;
-            this.hole = Math.min(
-              this.w * 0.45,
-              this.content.offsetWidth / 2 + (this.w < 700 ? 0 : 14),
-            );
-            this.draw();
-          }
-
-          at(i) {
-            const x = ((i + 0.5) * this.w) / this.count;
-            const middle = this.w / 2;
-            const squeeze = (middle - this.hole) / middle;
-            return [x, x < middle ? x * squeeze : this.w - (this.w - x) * squeeze];
-          }
-
-          draw() {
-            const c = this.canvas.getContext("2d");
-            const tassel = this.ends ? 74 : 0;
-            const h = this.h - tassel;
-            c.setTransform(ratio, 0, 0, ratio, 0, 0);
-            c.lineWidth = 1.6;
-            c.lineCap = "round";
-
-            for (let i = 0; i < this.count; i++) {
-              const [x, q] = this.at(i);
-              const group = Math.floor(i / 5);
-              const end = this.ends ? ((group * 5 + 2.5) * this.w) / this.count : x;
-              c.strokeStyle = this.colors[group % this.colors.length];
-              c.beginPath();
-              c.moveTo(x, 0);
-              c.bezierCurveTo(x, h * 0.13, q, h * 0.13, q, h * 0.36);
-              c.lineTo(q, h * 0.64);
-              c.bezierCurveTo(q, h * 0.87, end, h * 0.85, end, h);
-              if (this.ends) {
-                const lean = (i % 5) - 2;
-                c.moveTo(end, h);
-                c.quadraticCurveTo(
-                  end + lean * 3.4,
-                  h + 20,
-                  end + lean * 3.6,
-                  h + 52 + ((i * 7) % 4) * 4,
-                );
-              }
-              c.stroke();
-              if (this.ends && i % 5 === 4) {
-                c.fillStyle = c.strokeStyle;
-                c.beginPath();
-                c.ellipse(end, h, 4.4, 5.4, 0, 0, Math.PI * 2);
-                c.fill();
-              }
-            }
-          }
-        }
-
-        const threads = [...document.querySelectorAll(".threads")].map(
-          (element, index) => new Threads(element, index),
-        );
-
-        let timer;
-
-        function paintAll() {
-          const later = bands.filter((band, index) => {
-            const { top, bottom } = band.getBoundingClientRect();
-            if (bottom < 0 || top > innerHeight) return true;
-            paint(band, index);
-          });
-
-          clearTimeout(timer);
-          timer = setTimeout(function next() {
-            const band = later.shift();
-            if (!band) return;
-            paint(band, bands.indexOf(band));
-            timer = setTimeout(next);
-          });
-        }
-
-        function layout() {
-          const next = cloth.clientWidth;
-          const sharp = Math.min(2, devicePixelRatio || 1);
-          if (next === width && sharp === ratio) return;
-          width = next;
-          ratio = sharp;
-          threads.forEach((group) => group.size());
-          paintAll();
-        }
-
-        layout();
-        addEventListener("resize", layout);
-        document.fonts.ready.then(() => threads.forEach((group) => group.size()));
-        addEventListener("beforeprint", () => bands.forEach(paint));
-      }
-    </script>
   </body>
 </html>

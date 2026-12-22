@@ -41,4 +41,4 @@ Born 2005-11-05 in Nepal. Alumnus of Tribhuvan University. Currently Co-founder 
 - [Portfolio v2](https://v2.amanchand.com.np): Previous portfolio.
 - [Portfolio v1](https://v1.amanchand.com.np): Previous portfolio.
 - [Portfolio v0](https://v0.amanchand.com.np): Previous portfolio.
-- [Portfolio v-1](https://v-1.amanchand.com.np): Previous portfolio.
+- [Portfolio v(-1)](https://v-1.amanchand.com.np): Previous portfolio.
